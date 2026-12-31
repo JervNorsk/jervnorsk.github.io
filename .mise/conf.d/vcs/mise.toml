@@ -1,0 +1,56 @@
+[tools]
+python = "3.14.11"
+uv = "0.13.7"
+"pypi:vcs2l" = "1.1.7"
+
+[tasks."vcs:startup"]
+description = "Import selected provider branches or release tags; fast-forward clean matching branches only"
+usage = '''flag "-p --provider <provider>" required=#true help="Explicit repository provider"
+flag "-H --host <host>" help="Override only the selected provider hostname"'''
+dir = "{{ config_root }}/../../.."
+run = '''
+vcs_python="$(sed -n '1s/^#!//p' "$(command -v vcs)")"
+test -x "$vcs_python"
+set --
+if [ "${usage_host+x}" = x ]; then set -- --host "$usage_host"; fi
+"$vcs_python" "{{ config_root }}/lib/vcs_adapter.py" startup --provider "${usage_provider:?}" "$@"
+'''
+
+[tasks."vcs:list"]
+description = "List declared branches or release tags for selected provider"
+usage = '''flag "-p --provider <provider>" required=#true help="Explicit repository provider"
+flag "-H --host <host>" help="Override only the selected provider hostname"'''
+dir = "{{ config_root }}/../../.."
+run = '''
+vcs_python="$(sed -n '1s/^#!//p' "$(command -v vcs)")"
+test -x "$vcs_python"
+set --
+if [ "${usage_host+x}" = x ]; then set -- --host "$usage_host"; fi
+"$vcs_python" "{{ config_root }}/lib/vcs_adapter.py" list --provider "${usage_provider:?}" "$@"
+'''
+
+[tasks."vcs:status"]
+description = "Native status scoped to selected provider checkouts"
+usage = '''flag "-p --provider <provider>" required=#true help="Explicit repository provider"
+flag "-H --host <host>" help="Override only the selected provider hostname"'''
+dir = "{{ config_root }}/../../.."
+run = '''
+vcs_python="$(sed -n '1s/^#!//p' "$(command -v vcs)")"
+test -x "$vcs_python"
+set --
+if [ "${usage_host+x}" = x ]; then set -- --host "$usage_host"; fi
+"$vcs_python" "{{ config_root }}/lib/vcs_adapter.py" status --provider "${usage_provider:?}" "$@"
+'''
+
+[tasks."vcs:export"]
+description = "Export representable branch or release tag with every provider mapping"
+usage = '''flag "-p --provider <provider>" required=#true help="Explicit repository provider"
+flag "-H --host <host>" help="Override only the selected provider hostname"'''
+dir = "{{ config_root }}/../../.."
+run = '''
+vcs_python="$(sed -n '1s/^#!//p' "$(command -v vcs)")"
+test -x "$vcs_python"
+set --
+if [ "${usage_host+x}" = x ]; then set -- --host "$usage_host"; fi
+"$vcs_python" "{{ config_root }}/lib/vcs_adapter.py" export --provider "${usage_provider:?}" "$@"
+'''

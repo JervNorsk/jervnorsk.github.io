@@ -1,0 +1,8 @@
+/.playbook
+
+/mise.*.toml
+
+/infra/
+/lib/
+/platform/
+

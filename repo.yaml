@@ -1,0 +1,46 @@
+repositories:
+  platform/engineering-record:
+    type: git
+    version: ENR-001.1
+    providers:
+      repospace: git@repospace:platform/engineering-record
+  infra/codespace:
+    type: git
+    version: CSP-001.1
+    providers:
+      repospace: git@repospace:infra/codespace
+  infra/repospace:
+    type: git
+    version: RPS-001.1
+    providers:
+      repospace: git@repospace:infra/repospace
+  infra/tailscale:
+    type: git
+    version: TSC-001.1
+    providers:
+      repospace: git@repospace:infra/tailscale
+  infra/virtspace:
+    type: git
+    version: VSP-001.1
+    providers:
+      repospace: git@repospace:infra/virtspace
+  lib/design-system:
+    type: git
+    version: DSL-001.1
+    providers:
+      repospace: git@repospace:lib/design-system
+  lib/cli:
+    type: git
+    version: LCL-001.1
+    providers:
+      repospace: git@repospace:lib/cli
+  lib/control-plane:
+    type: git
+    version: LCP-001.1
+    providers:
+      repospace: git@repospace:lib/control-plane
+  .playbook:
+    type: git
+    version: PLB-001.1
+    providers:
+      repospace: git@repospace:platform/playbook
